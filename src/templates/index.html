@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Security Analyzer</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: #00ffcc;
+        }
+
+        input {
+            padding: 12px;
+            width: 300px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #00ffcc;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #00ccaa;
+        }
+
+        .result {
+            margin-top: 30px;
+        }
+
+        .weak {
+            color: red;
+        }
+
+        .medium {
+            color: orange;
+        }
+
+        .strong {
+            color: lightgreen;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔐 Password Security Analyzer</h1>
+
+    <form method="POST">
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+
+            {% if result.strength == "Weak" %}
+                <h2 class="weak">Strength: {{ result.strength }}</h2>
+            {% elif result.strength == "Medium" %}
+                <h2 class="medium">Strength: {{ result.strength }}</h2>
+            {% else %}
+                <h2 class="strong">Strength: {{ result.strength }}</h2>
+            {% endif %}
+
+            <p>{{ result.breach }}</p>
+
+            {% if result.feedback %}
+                <h3>Suggestions:</h3>
+                <ul>
+                    {% for item in result.feedback %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</body>
+</html>
